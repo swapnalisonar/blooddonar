@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Available Donors</title>
+
+<link rel="stylesheet" href="{% static 'donor/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🩸 Available Blood Donors</h1>
+
+<form method="GET" class="search-box">
+
+<input type="text" name="blood_group" placeholder="Search Blood Group">
+
+<button type="submit">Search</button>
+
+</form>
+
+
+<div class="donor-grid">
+
+{% for donor in donors %}
+
+<div class="donor-card">
+
+<h3>{{ donor.name }}</h3>
+
+<p><b>Blood Group:</b> {{ donor.blood_group }}</p>
+<p><b>City:</b> {{ donor.city }}</p>
+<p><b>Phone:</b> {{ donor.phone }}</p>
+
+<button class="contact">Contact</button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>
